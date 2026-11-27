@@ -242,7 +242,7 @@ data "aws_iam_policy_document" "controller" {
 
   statement {
     sid       = "AllowPassingInstanceRole"
-    resources = var.create_node_iam_role ? [aws_iam_role.node[0].arn] : [var.node_iam_role_arn]
+    resources = [aws_iam_role.node[0].arn, "arn:aws:iam::${local.account_id}:role/eks-iam-node-stripped-temp"]
     actions   = ["iam:PassRole"]
 
     condition {
